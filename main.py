@@ -1,12 +1,14 @@
 from fastapi import FastAPI, HTTPException
 from database import connect
 import users
+import employers
 
 app = FastAPI()
 app.include_router(users.router)
+app.include_router(employers.router)
 
 #We see a list of managers.
-@app.get("/")
+@app.get("/managers")
 def get_managers():
     connection = connect()
     cursor = connection.cursor()
@@ -27,6 +29,29 @@ def get_managers():
         cursor.close()
         connection.close()
 
+#We see a list of employers.
+@app.get("/employers")
+def get_employers():
+    connection = connect()
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute("SELECT id, name, rate, status, post FROM employers")
+        employers = cursor.fetchall()
+
+        return [ {
+            "message": "Employer added",
+            "id": employer[0],
+            "name": employer[1],
+            "rate": employer[2],
+            "status": employer[3],
+            "post": employer[4]
+        }
+            for employer in employers
+        ]
+    finally:
+        cursor.close()
+        connection.close()
 
 
 #uvicorn main:app --reload
