@@ -1,4 +1,4 @@
-from fastapi import HTTPException, APIRouter
+from fastapi import APIRouter
 from database import connect
 from pydantic import BaseModel, Field
 
