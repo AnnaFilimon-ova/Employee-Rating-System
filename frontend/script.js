@@ -1,6 +1,44 @@
 const API_BASE_URL = "http://127.0.0.1:8000";
 
+//POST registration button
 document.getElementById("submit-button-reg").addEventListener("click", async () => {
+    try {
+        const name = document.getElementById("name").value;
+        const password = document.getElementById("password").value;
+
+        const response = await fetch(`${API_BASE_URL}/manager`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, password })
+        });
+
+        const result = await response.text();
+
+        if (!response.ok) {
+            throw new Error(result || "Registration failed");
+        }
+
+        await Swal.fire({
+            title: "Регистрация успешна!",
+            icon: "success",
+            confirmButtonText: "Продолжить",
+            confirmButtonColor: "#6366f1"
+        });
+
+    } catch (error) {
+        await Swal.fire({
+            title: "Ошибка регистрации!",
+            text: error.message,
+            icon: "error",
+            confirmButtonText: "Попробовать снова"
+        });
+    }
+});
+
+//POST login button
+document.getElementById("submit-button-log").addEventListener("click", async () => {
     console.log("1. Button clicked");
 
     try {
@@ -9,7 +47,7 @@ document.getElementById("submit-button-reg").addEventListener("click", async () 
 
         console.log("2. Sending request");
 
-        const response = await fetch(`${API_BASE_URL}/manager`, {
+        const response = await fetch(`${API_BASE_URL}/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -21,18 +59,26 @@ document.getElementById("submit-button-reg").addEventListener("click", async () 
 
         const result = await response.text();
 
-        console.log("4. Response:", result);
+        if (!response.ok) {
+            throw new Error(result || "Registration failed");
+        }
 
-        alert("Registration successful!");
+        await Swal.fire({
+            title: "Вход успешен!",
+            icon: "success",
+            confirmButtonText: "Продолжить",
+            confirmButtonColor: "#6366f1"
+        });
 
     } catch (error) {
-        console.error("5. ERROR:", error);
+        await Swal.fire({
+            title: "Ошибка входа!",
+            text: error.message,
+            icon: "error",
+            confirmButtonText: "Попробовать снова"
+        });
     }
 });
-
-
-
-
 
 //
 // //GET users
