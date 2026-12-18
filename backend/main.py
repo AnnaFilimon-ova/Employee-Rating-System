@@ -25,30 +25,31 @@ def get_managers():
         cursor.execute("SELECT id, name, status FROM users")
         users = cursor.fetchall()
 
+
         return [
-            {
-                "id": user[0],
-                "name": user[1],
-                "status": user[2]
-            }
-            for user in users
-        ]
+             {
+                 "id": user[0],
+                 "name": user[1],
+                 "status": user[2]
+             }
+             for user in users
+         ]
+
     finally:
         cursor.close()
         connection.close()
 
 #We see a list of employers.
 @app.get("/employers")
-def get_employers():
+def get_employers(user_id: int):
     connection = connect()
     cursor = connection.cursor()
 
     try:
-        cursor.execute("SELECT id, name, rate, status, post FROM employers")
+        cursor.execute("""SELECT id, name, rate, status, post FROM employers where user_id = %s""", (user_id,))
         employers = cursor.fetchall()
 
         return [ {
-            "message": "Employer added",
             "id": employer[0],
             "name": employer[1],
             "rate": employer[2],
