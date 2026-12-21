@@ -1,4 +1,7 @@
 const API_BASE_URL = "http://127.0.0.1:8000";
+const AddEmployee = document.getElementById("add-employee");
+const OldDiv = document.getElementById("old-div");
+const FormForAdd = document.getElementById("form-for-add-employee");
 
 //POST registration button
 document.getElementById("submit-button-reg").addEventListener("click", async () => {
@@ -57,20 +60,17 @@ document.getElementById("submit-button-log").addEventListener("click", async () 
 
         console.log("3. Status:", response.status);
 
-        const result = await response.text();
+        const result = await response.json();
 
         if (!response.ok) {
             throw new Error(result || "Registration failed");
         }
 
-        window.location.href = "MainPage.html";
+        localStorage.setItem("userId", result.id);
+        localStorage.setItem("userName", result.name);
 
-        // await Swal.fire({
-        //     title: "Вход успешен!",
-        //     icon: "success",
-        //     confirmButtonText: "Продолжить",
-        //     confirmButtonColor: "#6366f1"
-        // });
+        window.location.href = "MainPage.html";
+        
 
     } catch (error) {
         await Swal.fire({
@@ -81,3 +81,4 @@ document.getElementById("submit-button-log").addEventListener("click", async () 
         });
     }
 });
+

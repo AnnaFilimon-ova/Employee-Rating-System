@@ -31,13 +31,112 @@
                 </div>
                 <button class="primary-button" id="add-employee" type="button"> Добавить подопечного </button>
             </section>
-            <section class="panel">
+
+            <!-- TWO section -->
+            <section class="panel" id="old-div">
                 <h2>Подопечный</h2>
-                <div class="employee-profile" id="employee-profile">
-                    <div class="empty-profile">
-                        Выберите сотрудника
+                    <div class="employee-profile" id="employee-profile">
+                        <div class="empty-profile" >
+                            Выберите сотрудника
+                        </div>
                     </div>
-                </div>
+            </section>
+
+            <section class="panel" id="form-for-add-employee" hidden>
+                <div >
+                        <div class="form-header">
+                            <div>
+                                <p class="form-overline">Подопечные</p>
+                                <h2>Добавьте подопечного</h2>
+                                <p class="form-description">Добавьте нового участника.</p>
+                            </div>
+                        </div>
+                        <form id="employee-form">
+
+                            <div class="employee-field">
+                                <label for="employee-name">Имя подопечного</label>
+                                <input
+                                    type="text"
+                                    id="employee-name"
+                                    name="name"
+                                    placeholder="Введите имя"
+                                    required
+                                >
+                            </div>
+                            <div class="employee-field">
+                                <label for="employee-post">Профессия</label>
+                                <input
+                                    type="text"
+                                    id="employee-post"
+                                    name="post"
+                                    placeholder="e.g. Менеджер"
+                                    required
+                                >
+                            </div>
+                            <div class="employee-field">
+                                <label>Рейтинг подопечного</label>
+                                <div class="star-rating" id="star-rating">
+                                    <button type="button" class="rating-star" data-rate="1" aria-label="1 star">★</button>
+                                    <button type="button" class="rating-star" data-rate="2" aria-label="2 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="3" aria-label="3 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="4" aria-label="4 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="5" aria-label="5 stars">★</button>
+                                </div>
+                                <p class="rating-description" id="rating-description">
+                                    Выберите от 1 до 5
+                                </p>
+                                <input type="hidden" id="employee-rate" name="rate" value="0">
+                            </div>
+                            <button type="button" class="employee-submit-add" id="employee-add-form-btn">
+                                Добавить
+                            </button>
+                             <button type="button" class="employee-submit-cancel" id="employee-cancel-form-btn">
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+            </section>
+
+            <section class="panel" id="form-for-edit-employee" hidden> <!-- EDIT NAME -->
+                <div>
+                        <div class="form-header">
+                            <div>
+                            <h3>Добавьте новую оценку</h3>
+                            </div>
+                        </div>
+                        <div class="name-header">
+                            <h1>Имя Фамилия</h1>
+                            <h1>Профессия</h1>
+                        </div>
+                        <form id="employee-form-edit">
+                            <div class="employee-field-edit">
+                                <label>Рейтинг подопечного</label>
+                                <div class="star-rating" id="star-rating-edit">
+                                    <button type="button" class="rating-star" data-rate="1" aria-label="1 star">★</button>
+                                    <button type="button" class="rating-star" data-rate="2" aria-label="2 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="3" aria-label="3 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="4" aria-label="4 stars">★</button>
+                                    <button type="button" class="rating-star" data-rate="5" aria-label="5 stars">★</button>
+                                </div>
+                                <p class="rating-description" id="rating-description-edit">
+                                    Выберите от 1 до 5
+                                </p>
+                                <input type="hidden" id="employee-rate-edit" name="rate" value="0">
+                            </div>
+                            <button type="button" class="employee-submit-add" id="employee-edit-form-btn">
+                                Добавить
+                            </button>
+                             <button type="button" class="employee-submit-cancel" id="employee-cancel-form-btn-edit">
+                                Отменить
+                            </button>
+                        </form>
+                    </div>
+            </section>
+
+
+
+
+
             </section>
             <section class="panel">
                 <h2>Рейтинг</h2>
@@ -52,6 +151,6 @@
         </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="script.js"></script>
+    <script src="MainPage.js"></script>
 </body>
 </html>

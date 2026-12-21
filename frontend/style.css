@@ -525,3 +525,242 @@ a {
         flex-direction: column;
     }
 }
+
+
+/* ==============================
+   ADD EMPLOYEE FORM
+============================== */
+
+.add-employee-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid #e8ece9;
+    border-radius: 18px;
+    box-shadow: 0 22px 70px rgba(31, 55, 43, 0.09);
+    animation: formAppear 0.3s ease;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.name-header {
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.form-overline {
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.line {
+    color: var(--blue);
+}
+
+.form-header h2 {
+    font: 800 27px Manrope, sans-serif;
+    color: var(--ink);
+    margin-bottom: 7px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.close-form {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 9px;
+    background: #f3f5f4;
+    color: #78817d;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-form:hover {
+    background: #e8ece9;
+    color: var(--ink);
+}
+
+.employee-field {
+    margin-bottom: 23px;
+}
+
+.employee-field-edit {
+    margin-bottom: 23px;
+    margin-top: 180px;
+}
+
+.employee-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #46534c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.employee-field input[type="text"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #e3e9e4;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+    transition: 0.2s;
+}
+
+.employee-field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(96, 119, 212, 0.09);
+}
+
+.employee-field input::placeholder {
+    color: #b0b8b3;
+}
+
+.employee-field-edit label {
+    display: block;
+    margin-bottom: 9px;
+    color: #46534c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.employee-field-edit input[type="text"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #e3e9e4;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+    transition: 0.2s;
+}
+
+.employee-field-edit input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(96, 119, 212, 0.09);
+}
+
+.employee-field-edit input::placeholder {
+    color: #b0b8b3;
+}
+
+/* INTERACTIVE STARS */
+
+.star-rating {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.rating-star {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 34px;
+    color: #e5e7eb;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.rating-star:hover {
+    transform: scale(1.2);
+}
+
+.rating-star.active {
+    color: var(--gold);
+}
+
+.rating-description {
+    margin-top: 8px;
+    color: #929b96;
+    font-size: 11px;
+}
+
+/* SUBMIT BUTTON */
+
+.employee-submit-add {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.employee-submit-cancel {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.employee-submit-add:hover {
+    background: #4f65bd;
+    transform: translateY(-1px);
+}
+
+.employee-submit-cancel:hover {
+    background: white;
+    transform: translateY(-1px);
+}
+
+.employee-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.employee-card h3 {
+    margin: 0;
+}
