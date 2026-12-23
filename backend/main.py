@@ -1,26 +1,23 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from backend.database import connect
 import backend.users as users
 import backend.employers as employers
 from fastapi.middleware.cors import CORSMiddleware
 
-
-
 app = FastAPI()
 app.include_router(users.router)
 app.include_router(employers.router)
 
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://employee-rating-system.netlify.app/"
+        "https://employee-rating-system.netlify.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 @app.get("/")
 async def root():
     return {"message": "RateWork API is running"}
