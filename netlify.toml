@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/"
+  to = "/WelcomePage.html"
+  status = 200
