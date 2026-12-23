@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import connect
-import users
-import employers
+import backend.users as users
+import backend.employers as employers
 
 app = FastAPI()
 app.include_router(users.router)
