@@ -15,6 +15,10 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+@app.get("/")
+async def root():
+    return {"message": "RateWork API is running"}
+
 #We see a list of managers.
 @app.get("/managers")
 def get_managers():
