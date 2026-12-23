@@ -1,7 +1,7 @@
 from email.policy import HTTP
 from http.client import HTTPException
 from fastapi import APIRouter
-from database import connect
+from backend.database import connect
 from pydantic import BaseModel, Field
 
 router = APIRouter()

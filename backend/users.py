@@ -1,5 +1,5 @@
 from fastapi import HTTPException, APIRouter
-from database import connect
+from backend.database import connect
 from pydantic import BaseModel, Field
 import bcrypt
 
