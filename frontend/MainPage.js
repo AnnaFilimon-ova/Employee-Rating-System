@@ -8,7 +8,15 @@ const FormForEdit = document.getElementById("form-for-edit-employee");
 const stars = document.querySelectorAll(".rating-star");
 const rateInput = document.getElementById("employee-rate");
 const EmployeeList = document.getElementById("employee-list");
+const EmployeeProfile = document.getElementById("form-for-edit-employee");
+const EmployeeProfileBtn = document.getElementById("employee-edit-form-btn");
+const EmployeeName = EmployeeProfile.querySelector(".name-header h1:first-child");
+const EmployeePost = EmployeeProfile.querySelector(".name-header h1:last-child");
+const starsEdit = document.querySelectorAll("#star-rating-edit .rating-star");
+const rateInputEdit = document.getElementById("employee-rate-edit");
 
+let selectedEmployee = null;
+let selectedRateEdit = 0;
 let selectedRate = 0;
 let userId = null;
 
@@ -137,10 +145,9 @@ async function LoadEmployees(){
             card.append(name, rating);
 
             card.addEventListener("click", () => {
-                    OldDiv.hidden = true;
-                    FormForAdd.hidden = true;
-                    FormForEdit.hidden = false;
-            })
+                showEmployeeProfile(employee);
+            });
+
             EmployeeList.appendChild(card);
         });
     } catch (error) {
@@ -148,4 +155,69 @@ async function LoadEmployees(){
     }
 }
 
+function showEmployeeProfile(employee) {
+    selectedEmployee = employee;
 
+    OldDiv.hidden = true;
+    FormForAdd.hidden = true;
+    EmployeeProfile.hidden = false;
+
+    EmployeeName.textContent = employee.name;
+    EmployeePost.textContent = employee.post;
+
+    selectedRateEdit = Number(employee.rate);
+    rateInputEdit.value = selectedRateEdit;
+
+    updateEditStars();
+}
+
+function updateEditStars() {
+    starsEdit.forEach(star => {
+        const rate = Number(star.dataset.rate);
+        star.classList.toggle("active", rate <= selectedRateEdit);
+    });
+}
+
+starsEdit.forEach(star => {
+    star.addEventListener("click",  () => {
+        selectedRateEdit = Number(star.dataset.rate);
+        rateInputEdit.value = selectedRateEdit;
+        updateEditStars();
+    });
+});
+
+EmployeeProfileBtn.addEventListener("click", async () => {
+
+    if (!selectedEmployee) return;
+
+    const newRate = Number(rateInputEdit.value);
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/employer`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id: selectedEmployee.id,
+                name: selectedEmployee.name,
+                post: selectedEmployee.post,
+                rate: newRate,
+                user_id: userId
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+        await LoadEmployees();
+
+        selectedEmployee = null;
+        FormForEdit.hidden = true;
+        OldDiv.hidden = false;
+
+    } catch (error) {
+        console.error(error);
+    }
+});

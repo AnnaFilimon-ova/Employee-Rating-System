@@ -46,17 +46,17 @@ def get_employers(user_id: int):
     cursor = connection.cursor()
 
     try:
-        cursor.execute("""SELECT id, name, rate, status, post FROM employers where user_id = %s""", (user_id,))
-        employers = cursor.fetchall()
+        cursor.execute("""SELECT id, name, rate, status, post FROM employees where user_id = %s""", (user_id,))
+        employees = cursor.fetchall()
 
         return [ {
-            "id": employer[0],
-            "name": employer[1],
-            "rate": employer[2],
-            "status": employer[3],
-            "post": employer[4]
+            "id": employee[0],
+            "name": employee[1],
+            "rate": employee[2],
+            "status": employee[3],
+            "post": employee[4]
         }
-            for employer in employers
+            for employee in employees
         ]
     finally:
         cursor.close()
