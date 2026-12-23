@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://employee-rating-system.onrender.com";
 const AddEmployee = document.getElementById("add-employee");
 const OldDiv = document.getElementById("old-div");
 const FormForAdd = document.getElementById("form-for-add-employee");
