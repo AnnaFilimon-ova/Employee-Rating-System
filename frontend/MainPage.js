@@ -8,6 +8,8 @@ const FormForEdit = document.getElementById("form-for-edit-employee");
 const stars = document.querySelectorAll(".rating-star");
 const rateInput = document.getElementById("employee-rate");
 const EmployeeList = document.getElementById("employee-list");
+const EmployeeListRate = document.getElementById("rating-list");
+const SortRating = document.getElementById("sort-rating");
 const EmployeeProfile = document.getElementById("form-for-edit-employee");
 const EmployeeProfileBtn = document.getElementById("employee-edit-form-btn");
 const EmployeeName = EmployeeProfile.querySelector(".name-header h1:first-child");
@@ -35,6 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const isLogegedIn = await getUserId();
     if (isLogegedIn) {
         await LoadEmployees();
+        await LoadEmployeesRate();
     }
 });
 
@@ -74,6 +77,7 @@ document.getElementById("employee-add-form-btn").addEventListener("click", async
             throw new Error(result || "Creation failed");
         }
         await LoadEmployees();
+        await LoadEmployeesRate();
 
         document.getElementById("employee-name").value = "";
         document.getElementById("employee-post").value = "";
@@ -155,6 +159,45 @@ async function LoadEmployees(){
     }
 }
 
+//GET employees rate
+async function LoadEmployeesRate(){
+    if (!EmployeeListRate || userId === null) return;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/employers?user_id=${userId}`);
+        if (!response.ok) {
+            throw new Error(error);
+        }
+
+        const employees = await response.json();
+        const sortOrder = SortRating?.value || "high";
+
+        employees.sort((a, b) => {
+            return sortOrder === "high"
+                ? Number(b.rate) - Number(a.rate)
+                : Number(a.rate) - Number(b.rate);
+        });
+
+        EmployeeListRate.innerHTML = "";
+        employees.forEach(employee => {
+            const card = document.createElement("div");
+            card.classList.add("employee-card");
+
+            const name = document.createElement("h3");
+            name.textContent = employee.name;
+
+            const rating = document.createElement("h3");
+            rating.textContent = employee.rate;
+
+            card.append(name, rating);
+
+            EmployeeListRate.appendChild(card);
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 function showEmployeeProfile(employee) {
     selectedEmployee = employee;
 
@@ -212,6 +255,7 @@ EmployeeProfileBtn.addEventListener("click", async () => {
         }
 
         await LoadEmployees();
+        await LoadEmployeesRate();
 
         selectedEmployee = null;
         FormForEdit.hidden = true;
@@ -220,4 +264,8 @@ EmployeeProfileBtn.addEventListener("click", async () => {
     } catch (error) {
         console.error(error);
     }
+});
+
+SortRating.addEventListener("change", () => {
+    LoadEmployeesRate();
 });
