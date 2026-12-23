@@ -15,7 +15,7 @@ class LoginRequest(BaseModel):
 
 #Manager sign up
 @router.post("/manager")
-def register_manager(user: RegisterRequest):
+async def register_manager(user: RegisterRequest):
     connection = connect()
     cursor = connection.cursor()
 
